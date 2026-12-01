@@ -1,0 +1,4 @@
+    Checking aoc2026 v0.1.0 (/workspaces/aoc2026/aoc2026)
+error: could not compile `aoc2026` (bin "aoc2026") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `aoc2026` (bin "aoc2026" test) due to 1 previous error
