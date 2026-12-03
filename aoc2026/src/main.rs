@@ -1993,12 +1993,16 @@ let realinput1 = r#"745
 191
 932"#;
 
-
-
     one(input1);
     one(realinput1);
     two(input1);
     two(realinput1);
+    three("obbvb");
+    three("roygbv");
+    three("vbgyor");
+    three("vvvvvv");
+    three("bgoogvbbggggbbbooovvbbggobroovrobbbbrgrbbgbgbvbbbgrvgbggvbvvrovorbgvbvbrbobvvobgbbgbgorvbgrgrgvgorbrrbroobgvgbbogvvrvvrbvoovorgovbvbbrvrrbvrvbrrbgbgbvrbggoroobbvovbgvvovvbovbvgoovbvvvovrrobobvovggbvrovvgbvovgrrovggbvggvrogorbogvoorbvvbvbovrrobbrorvgvggvrrgrogvorvorobbvrvrogovrgbobbrbbvgogogorgbbgvrvobvrvovbrvvrvoooovrrvgvgboobrgobbrbovorgbvbgbbbrbgbrorogrobobgbogvvrrovrrgrorvbrobgbvvoorbggbgrbvgbobovgbgrgbrgborroggorbogogvovgbrbrrroobovorobgorooggbgvorggrbbbboooovrbbrvbggbvrbbvovgobbbvvoovorbrgvrogbovvrbvbgbgvgvgbrobbgooogbrggorbrgbrgobbogvbgbgbbvobbgvbgrorgrogbvorborbrvgvobrbvoovbvvbvvrrgbgrvvbrbbobbvgvoororooooborrbbbgvovogogrgorbobrbggvoorgrovvogrrrbrgbvbrboobvobovvrrvbbvrvovbgrgvvbvvggovrobogvggobbvvbogbbvbvrvvbvvvogbbvorgggbgrrgvrrrbvogrbrbgggobvbgvgbbbbgborooobbrbrvobbbrgboorbrvvobvbrvovovrborvobbborbrobrrbgvvobooogbvbvovrvbvvbrvgvbbobovvvorbrrvvgrobvgbboogrbrbovgrovbrgbbggvgooovbrogogrgbbvogvggobogrgrrvvvbvbvbgobggvbbgrvbvrrorbgvvgogrbovogrorrgvrrvobbgvobbbvovrbbvggrobovvbbrvvgrrbgobbbgrrbgrgobbgrvgoborogvbgvgboogbbvovrgvbrorobbvvbvvoorvbbgvvborb");
+
     
 }
 
@@ -2027,4 +2031,34 @@ let lines: Vec<i32> = input.lines().map(|line| line.parse().unwrap()).collect();
     let max_3_count = sorted.iter().take(3).map(|(k, _)| *k).collect::<Vec<_>>();
     println!("{:?}", max_3_count);
     println!("{:?}", max_3_count.iter().map(|i|**i).product::<i32>());
+}
+
+
+fn three(input : &str) {
+    println!("Input: {}", input);
+    let instrlookup = HashMap::from([
+        ('r', 1),
+        ('o', 2),
+        ('y', 3),
+        ('g', 4),
+        ('b', 5),
+        ('v', 6),
+    ]);
+    let instr: Vec<i32> = input.chars().map(|c| instrlookup.get(&c).copied().unwrap_or(0)).collect();
+    println!("{:?}", instr);
+    let mut sum : i32 = 0;
+    let mut prev : i32 = 1;
+    for (i, &x) in instr.iter().enumerate() {
+        if x == prev {
+            sum += 6;
+        } else if x > prev {
+            sum += (x - prev);
+        } else {
+            sum += 6 -(prev - x);
+        }
+        //println!("Index: {}, Value: {},  Prev: {}, Sum: {} ", i, x, prev, sum);
+        prev = x;
+    }
+    //println!("");
+    println!("sum: {}", sum);
 }
